@@ -1,11 +1,11 @@
 https_rbenv_directory:
   /opt/rbenv
 https_rbenv_version:
-  v1.3.0
+  v1.3.2
 https_ruby_build_version:
-  v20261023
+  v20261226
 https_ruby_version:
-  4.0.9
+  4.1.0
 https_gems:
   - name:
       http_parser.rb
@@ -22,7 +22,7 @@ https_gems:
   - name:
       tttls1.3
     version:
-      0.3.8
+      0.4.1
   - name:
       webrick
     version:
@@ -30,9 +30,9 @@ https_gems:
 https_server_directory:
   /opt/tttls1.3_https
 https_openssl_version:
-  4.0.3
+  4.1.1
 https_openssl_file_sha256:
-  325b5c806167c13b40b1ffeadfe0248197c00eccc4cf123ec1e28d2d2fd216d9
+  cb6a1080edd2f71fd0cf785d57df479fe67998aa166151f407cb50e50db8fc62
 https_openssl_directory_prefix:
   /usr/local
 https_openssl_directory:
