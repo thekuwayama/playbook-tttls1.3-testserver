@@ -45,7 +45,7 @@ opt.parse!
 if http1
   require 'webrick'
 
-  port = ARGV[0] || {{ biryani_webrick_server_port }}
+  port = ARGV[0] || {{ webrick_server_port }}
   server = WEBrick::HTTPServer.new(BindAddress: '127.0.0.1', Port: port, AccessLog: [])
   server.mount_proc('/') do |req, res|
     status, content_type, content = App.call(req.path, req.query_string)

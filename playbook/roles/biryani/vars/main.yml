@@ -15,7 +15,7 @@ biryani_server_port:
   8888
 biryani_tls_port:
   1443
-biryani_webrick_server_port:
+webrick_server_port: # noqa: var-naming[no-role-prefix]
   8889
-biryani_webrick_tls_port:
+webrick_tls_port: # noqa: var-naming[no-role-prefix]
   2443
