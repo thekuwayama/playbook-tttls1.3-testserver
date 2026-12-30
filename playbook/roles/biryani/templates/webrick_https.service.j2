@@ -1,0 +1,15 @@
+[Unit]
+Description=WEBrick https server daemon
+After=network.target
+
+[Service]
+ExecStart={{ biryani_rbenv_directory }}/shims/ruby {{ biryani_server_directory }}/server.rb --http1.1 {{ webrick_server_port }}
+WorkingDirectory={{ biryani_server_directory }}
+Restart=always
+Type=simple
+
+User=biryani
+Group=biryani
+
+[Install]
+WantedBy=multi-user.target

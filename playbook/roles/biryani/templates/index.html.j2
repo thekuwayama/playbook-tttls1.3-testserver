@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>biryani test server</title>
+    <title>svg tiles</title>
     <style>
       #tiles {
         display: grid;
@@ -17,12 +17,22 @@
   </head>
   <body>
     <p>
+      <a data-port="{{ biryani_tls_port }}">HTTP/2 (biryani)</a> |
+      <a data-port="{{ webrick_tls_port }}">HTTP/1.1 (WEBrick)</a>
+    </p>
+    <p>
       <a href="?latency=0">0 ms</a> | <a href="?latency=100">100 ms</a> |
       <a href="?latency=500">500 ms</a>
     </p>
     <p id="result">loading...</p>
     <div id="tiles"></div>
     <script>
+      for (const a of document.querySelectorAll("a[data-port]")) {
+        const url = new URL(location.href);
+        url.port = a.dataset.port;
+        a.href = url.href;
+      }
+
       const GRID = 15;
       const latency =
         new URLSearchParams(location.search).get("latency") || "0";

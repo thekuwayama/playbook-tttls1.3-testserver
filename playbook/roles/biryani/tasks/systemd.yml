@@ -15,9 +15,9 @@
     group: biryani
     mode: "0644"
 
-- name: Copy index.html
-  ansible.builtin.copy:
-    src: index.html
+- name: Template index.html
+  ansible.builtin.template:
+    src: index.html.j2
     dest: "{{ biryani_server_directory }}/index.html"
     owner: biryani
     group: biryani
@@ -40,6 +40,7 @@
     mode: "0600"
   with_items:
     - biryani_https.service
+    - webrick_https.service
     - biryani_https_nginx.service
 
 - name: Enable systemd units
@@ -50,4 +51,5 @@
     enabled: true
   with_items:
     - biryani_https.service
+    - webrick_https.service
     - biryani_https_nginx.service
