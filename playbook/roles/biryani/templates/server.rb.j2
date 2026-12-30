@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
-require 'socket'
+require 'optparse'
 require 'uri'
-require 'biryani'
 
 INDEX_HTML = File.read('{{ biryani_server_directory }}/index.html').freeze
 TILE_SIZE = 32
@@ -36,17 +35,43 @@ module App
   end
 end
 
-port = ARGV[0] || {{ biryani_server_port }}
-socket = TCPServer.new('127.0.0.1', port)
-server = Biryani::Server.new(
-  # @param req [Biryani::HTTP::Request]
-  # @param res [Biryani::HTTP::Response]
-  Ractor.shareable_proc do |req, res|
-    status, content_type, content = App.call(req.uri.path, req.uri.query)
+http1 = false
+opt = OptionParser.new
+opt.banner = 'Usage: server.rb [--http2 | --http1.1] [port]'
+opt.on('--http2', 'serve over HTTP/2 with biryani (default)') { http1 = false }
+opt.on('--http1.1', 'serve over HTTP/1.1 with WEBrick') { http1 = true }
+opt.parse!
+
+if http1
+  require 'webrick'
+
+  port = ARGV[0] || {{ biryani_webrick_server_port }}
+  server = WEBrick::HTTPServer.new(BindAddress: '127.0.0.1', Port: port, AccessLog: [])
+  server.mount_proc('/') do |req, res|
+    status, content_type, content = App.call(req.path, req.query_string)
     res.status = status
-    res.fields['content-type'] = [content_type]
-    res.content = content
-    res.fields['cache-control'] = ['no-store']
+    res['content-type'] = content_type
+    res['cache-control'] = 'no-store'
+    res.body = content
   end
-)
-server.run(socket)
+  %w[INT TERM].each { |signal| trap(signal) { server.shutdown } }
+  server.start
+else
+  require 'socket'
+  require 'biryani'
+
+  port = ARGV[0] || {{ biryani_server_port }}
+  socket = TCPServer.new('127.0.0.1', port)
+  server = Biryani::Server.new(
+    # @param req [Biryani::HTTP::Request]
+    # @param res [Biryani::HTTP::Response]
+    Ractor.shareable_proc do |req, res|
+      status, content_type, content = App.call(req.uri.path, req.uri.query)
+      res.status = status
+      res.fields['content-type'] = [content_type]
+      res.content = content
+      res.fields['cache-control'] = ['no-store']
+    end
+  )
+  server.run(socket)
+end

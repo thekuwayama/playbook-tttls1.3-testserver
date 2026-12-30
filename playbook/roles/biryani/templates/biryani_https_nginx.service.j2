@@ -1,7 +1,7 @@
 [Unit]
 Description=nginx TLS termination proxy for biryani https server
-After=network.target biryani_https.service
-Wants=biryani_https.service
+After=network.target biryani_https.service biryani_https_webrick.service
+Wants=biryani_https.service biryani_https_webrick.service
 
 [Service]
 ExecStartPre=/usr/sbin/nginx -t -q -e stderr -c {{ biryani_server_directory }}/nginx.conf

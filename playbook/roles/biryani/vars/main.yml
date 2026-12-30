@@ -5,9 +5,17 @@ biryani_gems:
       biryani
     version:
       0.0.18
+  - name:
+      webrick
+    version:
+      1.9.2
 biryani_server_directory:
   /opt/biryani_https
 biryani_server_port:
   8888
 biryani_tls_port:
   1443
+biryani_webrick_server_port:
+  8889
+biryani_webrick_tls_port:
+  2443
